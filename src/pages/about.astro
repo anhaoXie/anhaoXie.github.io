@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+<BaseLayout title="关于" description="关于谢安豪：计算机科学与技术 2026 级本科生，关注本地优先 AI 应用与 Python 后端。">
+  <header class="page-header about-header">
+    <div class="container page-header-inner">
+      <p class="section-kicker">关于</p>
+      <h1>谢安豪，<br />正在学着把系统做扎实。</h1>
+      <p class="page-lead">广东外语外贸大学南国商学院 · 计算机学院 · 计算机科学与技术 2026 级本科。目标：2027 寒假 Python 后端 / AI 应用开发实习，广州优先。</p>
+    </div>
+  </header>
+
+  <section class="about-section">
+    <div class="container about-grid">
+      <div class="about-main">
+        <h2>这个站在写什么</h2>
+        <p>它不是为了更新而更新的博客，也不是一份只写成功的结果单。这里只整理我真实做过的项目：做了什么、怎样证明、在哪些条件下成立，以及哪里还没做到。</p>
+        <p>我的项目里反复出现同一个约束：没有 NVIDIA GPU、没有云端 API Key，或者只能先在自己的 Windows 电脑上跑。限制并不自动等于价值，但它逼着我解释每个设计选择，也让我更愿意把结果放回它原本的测量口径里。</p>
+
+        <h2>我目前真实会什么</h2>
+        <div class="skill-groups">
+          <div>
+            <h3>主力开发</h3>
+            <p>Python、TypeScript / JavaScript、FastAPI、SQLite、React / Next.js、PyTorch、Git / GitHub、pytest、Selenium。</p>
+          </div>
+          <div>
+            <h3>项目里用到的</h3>
+            <p>Whisper ASR、wav2vec2 / CTC / GOP、浏览器端 Canvas 与 ONNX 推理、SSE、本地优先桌面工作台；C 语言有基础。</p>
+          </div>
+          <div>
+            <h3>正在补齐</h3>
+            <p>Linux 只会基础命令，还没有独立维护过线上 Linux 服务器；线上独立部署过的是 Vercel 上的纯前端项目。RAG 了解基本流程，但尚未独立完成端到端 RAG 项目，所以这里不会出现“RAG 实战”。</p>
+          </div>
+        </div>
+
+        <h2>我怎么用 AI 工具</h2>
+        <p>日常使用 Codex、DeepSeek Harness，也会用 Cursor 辅助，查资料和比较方案时会用 Kimi、ChatGPT。工具加快实现速度，但不能替我负责：写进仓库的代码要能解释，写进文章的数据要能回到日志或运行结果，遇到追问要能现场讲清楚。</p>
+        <p>所以这里的每篇项目复盘都以可核验证据为主。Codex 或 Harness 可以帮忙画图、校对、整理输出；它们没有帮我编造经历。</p>
+      </div>
+
+      <aside class="about-aside">
+        <div class="fact-panel">
+          <span class="fact-title">公开事实</span>
+          <dl>
+            <div><dt>所在</dt><dd>广州 · 在校本科生</dd></div>
+            <div><dt>方向</dt><dd>Python 后端 / AI 应用开发</dd></div>
+            <div><dt>求职</dt><dd>2027 寒假实习，广州优先</dd></div>
+            <div><dt>邮箱</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href={SITE.github} target="_blank" rel="me noopener">github.com/anhaoXie</a></dd></div>
+            <div><dt>线上作品</dt><dd><a href="https://visa.anhaoxie.com" target="_blank" rel="noopener">visa.anhaoxie.com</a></dd></div>
+          </dl>
+        </div>
+        <p class="aside-note">没有公众号，没有交流群。想讨论代码、结果或岗位，直接发邮件即可。</p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

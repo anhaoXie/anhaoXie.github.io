@@ -1,0 +1,120 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+import { getPublishedPosts, readingMinutes, cjkCount, formatDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const minutes = readingMinutes(post.body);
+const chars = cjkCount(post.body);
+const published = formatDate(post.data.pubDate);
+const updated = post.data.updatedDate ? formatDate(post.data.updatedDate) : null;
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const originalUrl = new URL(Astro.url.pathname, SITE.url).href;
+const description = post.data.description;
+---
+<BaseLayout
+  title={post.data.title}
+  description={description}
+  ogImage={post.data.ogImage}
+  ogImageAlt={`${post.data.title} — 谢安豪工程复盘`}
+  article={{
+    publishedTime: post.data.pubDate.toISOString(),
+    modifiedTime: post.data.updatedDate?.toISOString(),
+    section: '项目复盘',
+    tags: post.data.tags,
+  }}
+  bodyClass="article-page"
+>
+  <nav class="crumbs container" aria-label="面包屑">
+    <a href="/">首页</a><span aria-hidden="true">/</span><a href="/blog/">写作</a><span aria-hidden="true">/</span><span aria-current="page">项目复盘</span>
+  </nav>
+
+  <header class="article-header">
+    <div class="container">
+      <p class="article-topline">
+        <span class="article-type">项目复盘</span>
+        {post.data.project && <span>{post.data.project}</span>}
+        {post.data.role && <span>角色：{post.data.role}</span>}
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="article-lead">{description}</p>
+      <div class="article-meta">
+        <span>谢安豪</span>
+        <span>发布于 <time datetime={post.data.pubDate.toISOString()}>{published}</time></span>
+        {updated && updated !== published && <span>更新于 <time datetime={post.data.updatedDate?.toISOString()}>{updated}</time></span>}
+        <span>约 {minutes} 分钟 · 正文约 {chars} 字</span>
+      </div>
+
+      {
+        post.data.evidence.length > 0 && (
+          <div class="evidence-card">
+            <div class="evidence-card-head">
+              <span class="evidence-card-title">本文证据卡</span>
+              {post.data.projectStatus && <span class="evidence-status">{post.data.projectStatus}</span>}
+            </div>
+            <dl class="evidence-grid">
+              {post.data.evidence.map((item) => (
+                <div>
+                  <dt>{item.label}</dt>
+                  <dd>{item.href ? <a href={item.href}>{item.value}</a> : item.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )
+      }
+    </div>
+  </header>
+
+  <div class="container article-shell">
+    {
+      toc.length > 0 && (
+        <aside class="toc" aria-label="本文目录">
+          <details open>
+            <summary>本文目录</summary>
+            <nav>
+              <ol>
+                {toc.map((heading) => (
+                  <li class:list={[{ 'toc-sub': heading.depth === 3 }]}>
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </details>
+          <div class="toc-original">
+            <span>原文地址</span>
+            <code>anhaoxie.com</code>
+            <small>首发于本站。转载或引用请保留原文链接与数据口径。</small>
+          </div>
+        </aside>
+      )
+    }
+    <article class="prose" id="article-body" data-original={originalUrl}>
+      <Content />
+    </article>
+  </div>
+
+  <footer class="article-footer container">
+    <div class="article-footer-main">
+      <div>
+        <span class="footer-label">标签</span>
+        <ul class="tag-list" role="list">
+          {post.data.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      </div>
+      <a class="back-link" href="/blog/">← 返回全部写作</a>
+    </div>
+    <div class="correction-box">
+      <strong>发现事实、口径或链接错误？</strong>
+      <p>直接发邮件到 <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`关于文章《${post.data.title}》的指正`)}`}>{SITE.email}</a>，我会核对后在文中更新修改日期。代码与提交记录以对应的 GitHub 仓库为准。</p>
+    </div>
+  </footer>
+</BaseLayout>

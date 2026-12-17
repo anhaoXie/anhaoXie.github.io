@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, readingMinutes, formatDate } from '../../lib/posts';
+import { UPCOMING } from '../../data/projects';
+
+const posts = await getPublishedPosts();
+---
+<BaseLayout title="写作" description="谢安豪的工程复盘列表：本地优先 AI 应用、受限算力复现、线上产品交付与多硬件系统集成。">
+  <header class="page-header">
+    <div class="container page-header-inner">
+      <p class="section-kicker">写作</p>
+      <h1>做过什么，就写什么。</h1>
+      <p class="page-lead">这里不放通用入门教程。每篇围绕一个真实项目，写清目标、取舍、证据和没有做到的地方。</p>
+    </div>
+  </header>
+
+  <section class="blog-list-section" aria-label="已发布文章">
+    <div class="container">
+      {
+        posts.length > 0 ? (
+          <div class="post-list">
+            {posts.map((post) => (
+              <article class="post-row">
+                <div class="post-row-meta">
+                  <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                  <span>项目复盘</span>
+                  <span>约 {readingMinutes(post.body)} 分钟</span>
+                </div>
+                <div class="post-row-main">
+                  <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+                  <p>{post.data.description}</p>
+                  <div class="post-row-bottom">
+                    <ul class="tag-list" role="list">
+                      {post.data.tags.map((tag) => <li>{tag}</li>)}
+                    </ul>
+                    <a class="post-read-link" href={`/blog/${post.id}/`}>阅读复盘<span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="empty-note">第一篇复盘正在整理。</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="writing-queue" aria-labelledby="queue-title">
+    <div class="container queue-grid">
+      <div>
+        <p class="section-kicker">写作队列</p>
+        <h2 id="queue-title">正在取证，不提前下结论。</h2>
+        <p class="queue-note">以下文章在完成证据核对与限制说明后才会出现在上面的列表里。</p>
+      </div>
+      <ol class="upcoming-list upcoming-light">
+        {
+          UPCOMING.map((item) => (
+            <li>
+              <span class="upcoming-title">{item.title}</span>
+              <span class="upcoming-note">{item.note}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

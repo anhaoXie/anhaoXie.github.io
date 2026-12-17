@@ -1,0 +1,124 @@
+---
+import '@fontsource-variable/noto-sans-sc';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../consts';
+
+interface ArticleMeta {
+  publishedTime: string;
+  modifiedTime?: string;
+  section?: string;
+  tags?: string[];
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  article?: ArticleMeta;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  ogImage = '/og/default.png',
+  ogImageAlt = '谢安豪的个人技术站 anhaoxie.com',
+  article,
+  noindex = false,
+  bodyClass = '',
+} = Astro.props;
+
+const site = Astro.site ?? new URL(SITE.url);
+const canonical = new URL(Astro.url.pathname, site).href;
+const fullTitle = title === SITE.title ? title : `${title}｜${SITE.name}`;
+const ogUrl = new URL(ogImage, site).href;
+const person = {
+  '@type': 'Person',
+  '@id': `${site.origin}/#person`,
+  name: SITE.name,
+  alternateName: SITE.latinName,
+  url: site.origin,
+  email: `mailto:${SITE.email}`,
+  sameAs: [SITE.github],
+  jobTitle: '计算机科学与技术本科生 · Python 后端 / AI 应用开发方向',
+};
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    ...person,
+  },
+];
+if (article) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    datePublished: article.publishedTime,
+    dateModified: article.modifiedTime ?? article.publishedTime,
+    inLanguage: 'zh-CN',
+    image: [ogUrl],
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    author: { '@type': 'Person', '@id': `${site.origin}/#person`, name: SITE.name, url: site.origin },
+    publisher: { '@type': 'Person', '@id': `${site.origin}/#person`, name: SITE.name, url: site.origin },
+    keywords: article.tags?.join(', '),
+  });
+} else {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.title,
+    url: site.origin,
+    inLanguage: 'zh-CN',
+    author: { '@id': `${site.origin}/#person` },
+  });
+}
+const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} RSS`} href="/rss.xml" />
+    <meta name="theme-color" content="#EAF1F3" />
+    <meta name="author" content={SITE.author} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    {article && <meta property="article:published_time" content={article.publishedTime} />}
+    {article?.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime} />}
+    {article?.section && <meta property="article:section" content={article.section} />}
+    {article?.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+    <script type="application/ld+json" set:html={jsonLdText} />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

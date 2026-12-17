@@ -1,0 +1,26 @@
+---
+import { SITE } from '../consts';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="footer-name" href="/">anhaoxie<span>.com</span></a>
+      <p>能跑什么，怎么证明，哪里还没做到。</p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-label">找到我</span>
+      <a href={SITE.github} rel="me noopener">GitHub</a>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-label">订阅与源码</span>
+      <a href="/rss.xml">RSS 订阅</a>
+      <a href={SITE.repo} rel="noopener">本站源码</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {year} {SITE.name}. 事实与错误欢迎邮件指正。</span>
+    <span class="footer-built">Static site · Astro · No comments, no noise.</span>
+  </div>
+</footer>

@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROJECTS, UPCOMING } from '../data/projects';
+import { SITE } from '../consts';
+import { getPublishedPosts, readingMinutes, formatDate } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const featured = posts.find((post) => post.data.featured) ?? posts[0];
+const featuredMinutes = featured ? readingMinutes(featured.body) : 0;
+const ledger = [
+  { id: 'videonote', state: 'LOCAL', label: '本地运行 · 独立开发', line: 'ASR 与发音评分不依赖 API Key' },
+  { id: '3dgs', state: 'REPRO', label: '复现 · 非新算法', line: 'PSNR 15.40 dB，低于论文 23.14 dB' },
+  { id: 'visa', state: 'LIVE', label: '已上线 · 独立开发', line: 'visa.anhaoxie.com' },
+  { id: 'planttrace', state: 'TEAM', label: '团队项目 · 项目负责人', line: '9 人团队 · 多硬件整机联调' },
+] as const;
+---
+<BaseLayout title={SITE.title} bodyClass="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-main">
+        <p class="availability"><span class="live-dot" aria-hidden="true"></span>{SITE.availability}</p>
+        <h1 id="hero-title" class="hero-name">谢安豪</h1>
+        <p class="hero-role">Python 后端 <span aria-hidden="true">/</span> AI 应用开发</p>
+        <p class="hero-thesis">
+          在算力、API 预算和部署条件的限制下，把 AI 应用做到<strong>能运行、可验证</strong>，并把边界写清楚。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">看项目台账</a>
+          {featured && <a class="text-link" href={`/blog/${featured.id}/`}>读最新复盘</a>}
+        </div>
+      </div>
+
+      <aside class="ledger" aria-label="证据台账：四个项目的当前可验证状态">
+        <div class="ledger-head">
+          <div>
+            <span class="ledger-kicker">证据台账</span>
+            <span class="ledger-sub">Evidence ledger</span>
+          </div>
+          <span class="ledger-update">更新于 2026.12.17</span>
+        </div>
+        <svg class="signal-trace" viewBox="0 0 520 74" role="presentation" aria-hidden="true">
+          <path class="trace-grid" d="M0 18H520M0 37H520M0 56H520" />
+          <path class="trace-line" d="M0 44H44L54 44L61 24L71 62L80 37L86 44H150L160 44L169 15L180 67L191 34L198 44H266L276 44L283 28L293 58L302 44H355L365 44L373 21L384 61L392 44H445L454 44L462 32L470 53L478 44H520" />
+          <circle class="trace-dot" cx="462" cy="32" r="4" />
+        </svg>
+        <ul class="ledger-list" role="list">
+          {
+            ledger.map((item) => (
+              <li>
+                <a href={`#${item.id}`}>
+                  <span class:list={['ledger-state', `state-${item.state.toLowerCase()}`]}>{item.state}</span>
+                  <span class="ledger-copy">
+                    <span class="ledger-label">{item.label}</span>
+                    <span class="ledger-line">{item.line}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="work" class="work-section" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">项目台账</p>
+          <h2 id="work-title">把结论放到证据旁边。</h2>
+        </div>
+        <p class="section-intro">
+          四个项目，四种状态：本地运行、受限复现、线上交付、团队集成。每个结论都保留它的范围与限制。
+        </p>
+      </div>
+
+      <div class="project-list">
+        {
+          PROJECTS.map((project) => (
+            <article id={project.id} class:list={['project-row', `accent-${project.accent}`]}>
+              <div class="project-main">
+                <div class="project-title-line">
+                  <span class="project-mark" aria-hidden="true"></span>
+                  <h3>{project.name}</h3>
+                </div>
+                <p class="project-kind">{project.kind}</p>
+                <p class="project-stack">{project.stack}</p>
+              </div>
+              <div class="project-detail">
+                <p class="project-summary">{project.summary}</p>
+                <ul class="evidence-list" role="list">
+                  {project.evidence.map((fact) => (
+                    <li>{fact}</li>
+                  ))}
+                </ul>
+                <p class="boundary-note"><strong>边界</strong>{project.boundary}</p>
+              </div>
+              <aside class="project-aside" aria-label={`${project.name}状态与链接`}>
+                <div class="status-stamp">
+                  <span class="status-label">{project.statusLabel}</span>
+                  <span class="status-role">{project.role}</span>
+                </div>
+                <div class="project-links">
+                  {project.links.map((link) => (
+                    <a
+                      href={link.href}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener' : undefined}
+                      class:list={['project-link', { 'link-external': link.external }]}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </aside>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="notes-band" aria-labelledby="notes-title">
+    <div class="container notes-grid">
+      <div class="notes-feature">
+        <p class="section-kicker kicker-light">工程复盘</p>
+        <h2 id="notes-title">不是教程，是做过之后的账本。</h2>
+        {
+          featured ? (
+            <article class="featured-post">
+              <p class="post-meta">
+                <span>项目复盘</span>
+                <span>{formatDate(featured.data.pubDate)}</span>
+                <span>约 {featuredMinutes} 分钟</span>
+              </p>
+              <h3><a href={`/blog/${featured.id}/`}>{featured.data.title}</a></h3>
+              <p class="featured-desc">{featured.data.description}</p>
+              <a class="featured-cta" href={`/blog/${featured.id}/`}>阅读这篇复盘<span aria-hidden="true">→</span></a>
+            </article>
+          ) : (
+            <p class="featured-desc">第一篇复盘正在整理。</p>
+          )
+        }
+      </div>
+      <div class="notes-next">
+        <p class="next-title">接下来要回答的问题</p>
+        <ol class="upcoming-list">
+          {
+            UPCOMING.map((item) => (
+              <li>
+                <span class="upcoming-title">{item.title}</span>
+                <span class="upcoming-note">{item.note}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <a class="next-blog-link" href="/blog/">查看写作列表<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-strip" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+      <div>
+        <p class="section-kicker">联系</p>
+        <h2 id="contact-title">正在找 2027 寒假实习。</h2>
+        <p class="contact-copy">广州优先 · Python 后端 / AI 应用开发。想核对代码、结果或贡献范围，欢迎直接发邮件或到 GitHub 看原始记录。</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href={`mailto:${SITE.email}`}>发邮件</a>
+        <a class="btn btn-outline" href={SITE.github} target="_blank" rel="me noopener">GitHub<span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/about/">更多关于我</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

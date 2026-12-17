@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>谢安豪 · 工程手记 — anhaoxie.com</title>
+  <rect width="1200" height="630" fill="#102532"/>
+  <g opacity="0.09" stroke="#EAF1F3" stroke-width="1">
+    <path d="M48 0V630M96 0V630M144 0V630M192 0V630M240 0V630M288 0V630M336 0V630M384 0V630M432 0V630M480 0V630M528 0V630M576 0V630M624 0V630M672 0V630M720 0V630M768 0V630M816 0V630"/>
+    <path d="M0 80H840M0 160H840M0 240H840M0 320H840M0 400H840M0 480H840M0 560H840"/>
+  </g>
+  <rect x="64" y="55" width="42" height="42" rx="7" fill="#1749E6"/>
+  <text x="85" y="86" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="800" font-size="24" fill="#FFFFFF">谢</text>
+  <text x="123" y="85" font-family="Bahnschrift, Arial, sans-serif" font-weight="700" font-size="29" letter-spacing="-0.5" fill="#F8FBFB">anhaoxie<tspan fill="#8EB0FF">.com</tspan></text>
+  <text x="64" y="280" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="900" font-size="164" letter-spacing="-9" fill="#F8FBFB">谢安豪</text>
+  <rect x="66" y="316" width="408" height="58" fill="#1749E6"/>
+  <text x="86" y="355" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="31" fill="#FFFFFF">本地优先的 AI 工程复盘</text>
+  <text x="67" y="441" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="450" font-size="29" fill="#C5D4DA">能跑什么，怎么证明，哪里还没做到。</text>
+  <line x1="64" y1="531" x2="780" y2="531" stroke="#A9C3CC" opacity="0.35"/>
+  <text x="64" y="579" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="600" font-size="23" fill="#F8FBFB">Python 后端 / AI 应用开发</text>
+  <text x="780" y="579" text-anchor="end" font-family="Consolas, monospace" font-size="18" fill="#8EB0FF">PROJECT RETROSPECTIVES</text>
+  <path d="M862 0H1200V630H862Z" fill="#1749E6"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M900 0V630M960 0V630M1020 0V630M1080 0V630M1140 0V630"/>
+    <path d="M862 90H1200M862 150H1200M862 210H1200M862 270H1200M862 330H1200M862 390H1200M862 450H1200M862 510H1200M862 570H1200"/>
+  </g>
+  <text x="905" y="105" font-family="Consolas, monospace" font-weight="700" font-size="17" letter-spacing="2" fill="#D7E4FF">FIELD NOTES / 工程手记</text>
+  <text x="903" y="231" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="800" font-size="54" letter-spacing="-2" fill="#FFFFFF">把东西</text>
+  <text x="903" y="307" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="800" font-size="54" letter-spacing="-2" fill="#FFFFFF">做出来。</text>
+  <text x="903" y="421" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="800" font-size="54" letter-spacing="-2" fill="#FFFFFF">把边界</text>
+  <text x="903" y="497" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="800" font-size="54" letter-spacing="-2" fill="#FFFFFF">写清楚。</text>
+  <path d="M902 561H1168L1153 542L1174 570L1149 547" fill="none" stroke="#D7E4FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="1168" cy="561" r="7" fill="#FF5A30" stroke="#FFFFFF" stroke-width="3"/>
+</svg>
