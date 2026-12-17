@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <title>谢安豪 · 工程手记 — anhaoxie.com</title>
+  <title>谢安豪 · 工程手记 — anhaoXie.github.io</title>
   <rect width="1200" height="630" fill="#102532"/>
   <g opacity="0.09" stroke="#EAF1F3" stroke-width="1">
     <path d="M48 0V630M96 0V630M144 0V630M192 0V630M240 0V630M288 0V630M336 0V630M384 0V630M432 0V630M480 0V630M528 0V630M576 0V630M624 0V630M672 0V630M720 0V630M768 0V630M816 0V630"/>
@@ -7,7 +7,7 @@
   </g>
   <rect x="64" y="55" width="42" height="42" rx="7" fill="#1749E6"/>
   <text x="85" y="86" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="800" font-size="24" fill="#FFFFFF">谢</text>
-  <text x="123" y="85" font-family="Bahnschrift, Arial, sans-serif" font-weight="700" font-size="29" letter-spacing="-0.5" fill="#F8FBFB">anhaoxie<tspan fill="#8EB0FF">.com</tspan></text>
+  <text x="123" y="85" font-family="Bahnschrift, Arial, sans-serif" font-weight="700" font-size="29" letter-spacing="-0.5" fill="#F8FBFB">anhaoXie<tspan fill="#8EB0FF">.github.io</tspan></text>
   <text x="64" y="280" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="900" font-size="164" letter-spacing="-9" fill="#F8FBFB">谢安豪</text>
   <rect x="66" y="316" width="408" height="58" fill="#1749E6"/>
   <text x="86" y="355" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="31" fill="#FFFFFF">本地优先的 AI 工程复盘</text>

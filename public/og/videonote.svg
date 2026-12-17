@@ -250,7 +250,7 @@
 <text x="1024" y="488" class="text" font-size="19" font-weight="700" fill="#F8FBFB" text-anchor="middle">转写 → 跟读 → 复习</text>
 <text x="1024" y="514" class="mono" font-size="10.2" font-weight="500" fill="#F8FBFB" text-anchor="middle" letter-spacing="1.5" opacity="0.86">ASR · PHONEME · SM-2</text>
 <line x1="880" y1="549" x2="1168" y2="549" stroke="#F8FBFB" stroke-width="1.0" stroke-linecap="butt" opacity="0.32"/>
-<text x="1024" y="583" class="text" font-size="15.5" font-weight="700" fill="#F8FBFB" text-anchor="middle" letter-spacing="0.2">anhaoxie.com</text>
+<text x="1024" y="583" class="text" font-size="15.5" font-weight="700" fill="#F8FBFB" text-anchor="middle" letter-spacing="0.2">anhaoXie.github.io</text>
 <text x="1024" y="605" class="mono" font-size="9.2" font-weight="500" fill="#F8FBFB" text-anchor="middle" letter-spacing="1.3" opacity="0.8">LOCAL-FIRST · FASTAPI · SQLITE · SSE</text>
 </g>
 <g id="editorial">

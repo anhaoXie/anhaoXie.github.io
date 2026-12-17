@@ -4,7 +4,8 @@ export const SITE = {
   title: '谢安豪 · 工程手记',
   description:
     '谢安豪的个人技术站：记录本地优先 AI 应用、Python 后端与受限条件下的工程实践。能跑什么、怎么证明、哪里还没做到，都写在这里。',
-  url: 'https://anhaoxie.com',
+  // Temporary production origin; switch back to https://anhaoxie.com with astro.config.mjs after DNS.
+  url: 'https://anhaoXie.github.io',
   author: '谢安豪',
   email: 'wde23@foxmail.com',
   github: 'https://github.com/anhaoXie',
