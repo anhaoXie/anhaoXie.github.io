@@ -4,8 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // Temporary origin until NameSilo DNS is switched to GitHub Pages.
-  site: 'https://anhaoXie.github.io',
+  site: 'https://anhaoxie.com',
   trailingSlash: 'always',
   integrations: [
     mdx(),
